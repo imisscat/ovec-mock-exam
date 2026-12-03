@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบจำลองการสอบเสมือนจริง ครูผู้ช่วย อาชีวศึกษา (ภาค ก)</title>
+  <meta name="description" content="เว็บแอปพลิเคชันระบบจำลองการสอบเสมือนจริง เตรียมสอบครูผู้ช่วย สอศ. ภาค ก ครบทุกวิชา ทุกชุดข้อสอบ 1,495 ข้อ พร้อมเฉลยละเอียด">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ==============================================================================
+       NAVBAR
+       ============================================================================== -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand-wrapper" id="brand-logo" title="กลับสู่หน้าหลัก">
+        <div class="brand-icon">สอศ</div>
+        <div class="brand-info">
+          <h1>ครูผู้ช่วย อาชีวศึกษา (ภาค ก)</h1>
+          <span>ระบบจำลองการสอบเสมือนจริง • Mock Exam Simulator</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="theme-btn" aria-label="สลับโหมดมืด/สว่าง">
+          🌙 โหมดมืด
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==============================================================================
+       MAIN CONTAINER
+       ============================================================================== -->
+  <main class="main-wrapper">
+
+    <!-- --------------------------------------------------------------------------
+         SCREEN 1: LOBBY SCREEN (หน้าหลักเลือกชุดข้อสอบและโหมด)
+         -------------------------------------------------------------------------- -->
+    <section id="lobby-screen" class="app-screen active">
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <h2 class="hero-title">ระบบจำลองการสอบเสมือนจริง ครูผู้ช่วย อาชีวศึกษา (ภาค ก)</h2>
+        <p class="hero-desc">
+          รวบรวมคลังข้อสอบและแนวข้อสอบจริงทุกชุดจากเอกสารต้นฉบับ 100% ครบถ้วนทุกหมวดวิชา 
+          พร้อมชุดข้อสอบอัปเดตใหม่ พ.ร.บ.การอาชีวศึกษา 2551 & ระเบียบ สอศ. บริหารสถานศึกษา พ.ศ. 2569 (อัปเดต)
+          ระบบจับเวลาเสมือนจริง แถบนำทางข้อสอบ และระบบตรวจผลคะแนนประเมินเกณฑ์ผ่าน 60% เฉลยละเอียดทุกข้อ
+        </p>
+        <div class="stats-row">
+          <div class="stat-pill">
+            <span>📚 คลังข้อสอบทั้งหมด:</span>
+            <strong id="total-questions-count">1,495</strong>
+            <span>ข้อ</span>
+          </div>
+          <div class="stat-pill">
+            <span>📑 ชุดข้อสอบเอกสาร:</span>
+            <strong>13</strong>
+            <span>ชุด (มี 5 ชุดอัปเดต 2569)</span>
+          </div>
+          <div class="stat-pill">
+            <span>⚖️ เกณฑ์ผ่านการสอบ:</span>
+            <strong>60%</strong>
+            <span>(ตามเกณฑ์ ก.ค.ศ.)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="lobby-tabs">
+        <button class="tab-btn active" data-tab="tab-sets">
+          📁 เลือกทำตามชุดข้อสอบ <span class="badge">13 ชุด</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-categories">
+          📚 เลือกฝึกตามหมวดวิชา <span class="badge">6 หมวด</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-mock">
+          ⏱️ จำลองสอบเสมือนจริง (สุ่มข้อสอบ) <span class="badge">จับเวลา</span>
+        </button>
+      </div>
+
+      <!-- Tab Panel 1: ชุดข้อสอบตามเอกสารต้นฉบับ -->
+      <div id="tab-sets" class="tab-panel active">
+        <div id="sets-grid" class="grid-cards">
+          <!-- Dynamically populated from JS -->
+        </div>
+      </div>
+
+      <!-- Tab Panel 2: ฝึกทำตามหมวดหมู่วิชา -->
+      <div id="tab-categories" class="tab-panel">
+        <div id="categories-grid" class="grid-cards">
+          <!-- Dynamically populated from JS -->
+        </div>
+      </div>
+
+      <!-- Tab Panel 3: จำลองสอบเสมือนจริง (Mock Exam) -->
+      <div id="tab-mock" class="tab-panel">
+        <div class="mock-box">
+          <h3>🎯 กำหนดรูปแบบการจำลองสอบเสมือนจริง</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">
+            ระบบจะสุ่มข้อสอบจากคลังข้อสอบ 1,495 ข้อ ทุกหมวดวิชาตามสัดส่วนข้อสอบจริงของ สอศ.
+          </p>
+
+          <div class="mock-presets">
+            <div class="preset-card" data-count="30" data-time="30">
+              <div class="preset-title">⚡ มินิทดสอบ</div>
+              <div class="preset-meta">30 ข้อ • 30 นาที</div>
+            </div>
+            <div class="preset-card selected" data-count="50" data-time="60">
+              <div class="preset-title">⭐ มาตรฐาน (แนะนำ)</div>
+              <div class="preset-meta">50 ข้อ • 60 นาที</div>
+            </div>
+            <div class="preset-card" data-count="100" data-time="120">
+              <div class="preset-title">🏆 สอบเต็มรูปแบบ</div>
+              <div class="preset-meta">100 ข้อ • 120 นาที</div>
+            </div>
+          </div>
+
+          <div class="mock-options">
+            <div class="toggle-row">
+              <label class="toggle-label" for="opt-shuffle">🔀 สุ่มลำดับข้อสอบ (Randomize Order)</label>
+              <input type="checkbox" id="opt-shuffle" checked style="width: 20px; height: 20px; cursor: pointer;">
+            </div>
+            <div class="toggle-row">
+              <label class="toggle-label" for="opt-instant">💡 โหมดฝึกฝน (เฉลยทีละข้อทันทีที่ตอบ)</label>
+              <input type="checkbox" id="opt-instant" style="width: 20px; height: 20px; cursor: pointer;">
+            </div>
+          </div>
+
+          <button id="start-custom-mock-btn" class="btn btn-primary btn-lg btn-block">
+            🚀 เริ่มทำข้อสอบจำลองเสมือนจริง
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------------------------
+         SCREEN 2: EXAM ACTIVE SCREEN (หน้าทำข้อสอบเสมือนจริง)
+         -------------------------------------------------------------------------- -->
+    <section id="exam-screen" class="app-screen">
+      <div class="exam-layout">
+
+        <!-- Left / Center: Question Area -->
+        <div class="question-pane">
+          <div class="question-header">
+            <div class="q-badge-group">
+              <span id="q-number-badge" class="q-number-badge">ข้อที่ 1 / 50</span>
+              <span id="exam-category-badge" class="category-tag">หมวดวิชา</span>
+              <span id="exam-source-badge" class="category-tag" style="background: var(--bg); border: 1px solid var(--border);">ที่มา</span>
+            </div>
+            <div class="q-tools">
+              <button id="flag-btn" class="flag-btn" title="ปักธงข้อนี้ไว้เพื่อกลับมาทบทวนภายหลัง">
+                🏳️ ปักธงทบทวน
+              </button>
+              <div class="font-size-controls" title="ปรับขนาดตัวอักษร">
+                <button id="font-dec-btn" class="font-btn" aria-label="ลดขนาดตัวอักษร">A-</button>
+                <button id="font-reset-btn" class="font-btn" aria-label="ขนาดปกติ">A</button>
+                <button id="font-inc-btn" class="font-btn" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
+              </div>
+              <button id="exit-exam-btn" class="flag-btn" style="color: var(--danger-dark);" title="ออกจากการสอบ">
+                ✕ ออก
+              </button>
+            </div>
+          </div>
+
+          <!-- Question Content -->
+          <div class="question-content">
+            <h2 id="question-text" class="question-text">
+              ข้อความคำถามจะปรากฏที่นี่...
+            </h2>
+            <div id="options-list" class="options-list">
+              <!-- Options ก, ข, ค, ง rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Instant Practice Feedback (if practice mode enabled) -->
+          <div id="instant-feedback" class="instant-feedback"></div>
+
+          <!-- Footer Navigation -->
+          <div class="question-footer">
+            <button id="prev-btn" class="btn btn-secondary">
+              ❮ ข้อก่อนหน้า
+            </button>
+            <button id="submit-exam-btn" class="btn btn-success">
+              ✓ ส่งคำตอบ
+            </button>
+            <button id="next-btn" class="btn btn-primary">
+              ข้อถัดไป ❯
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Sticky Navigator & Countdown Timer -->
+        <aside class="sidebar-pane">
+          <!-- Timer Card -->
+          <div class="timer-card">
+            <div class="timer-label">
+              <span>⏳ เวลาที่เหลือ</span>
+            </div>
+            <div id="timer-clock" class="timer-clock">
+              60:00
+            </div>
+            <div class="timer-bar-wrap">
+              <div id="timer-bar" class="timer-bar"></div>
+            </div>
+          </div>
+
+          <!-- Question Navigator Card -->
+          <div class="navigator-card">
+            <div class="nav-card-header">
+              <h4>แถบนำทางข้อสอบ</h4>
+              <span style="font-size: 0.85rem; color: var(--text-muted);">
+                ทำแล้ว <strong id="nav-answered-count" style="color: var(--primary);">0</strong>/<span id="nav-total-count">0</span>
+              </span>
+            </div>
+
+            <div class="nav-legend">
+              <div class="legend-item"><div class="legend-dot current"></div><span>ปัจจุบัน</span></div>
+              <div class="legend-item"><div class="legend-dot answered"></div><span>ทำแล้ว</span></div>
+              <div class="legend-item"><div class="legend-dot unanswered"></div><span>ยังไม่ทำ</span></div>
+              <div class="legend-item"><div class="legend-dot flagged"></div><span>ปักธง</span></div>
+            </div>
+
+            <div id="nav-grid" class="nav-grid">
+              <!-- Numbers 1..N dynamically rendered -->
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------------------------
+         SCREEN 3: RESULT SCREEN (ระบบตรวจคะแนนและเฉลย)
+         -------------------------------------------------------------------------- -->
+    <section id="result-screen" class="app-screen">
+      <!-- Result Hero -->
+      <div class="result-hero">
+        <div id="result-badge" class="result-badge pass">
+          🎉 คุณผ่านเกณฑ์การประเมิน 60%
+        </div>
+        <div class="score-display">
+          <span id="score-num" class="score-num pass">45</span>
+          <span id="score-max" class="score-max">/ 50 คะแนน</span>
+        </div>
+        <div id="score-percent" class="score-percent">
+          คิดเป็น 90.0% (ผ่านเกณฑ์ 60%)
+        </div>
+
+        <div class="result-summary-grid">
+          <div class="res-stat-card">
+            <div id="res-correct-count" class="res-stat-val" style="color: var(--success-dark);">45 ข้อ</div>
+            <div class="res-stat-lbl">✓ ตอบถูกต้อง</div>
+          </div>
+          <div class="res-stat-card">
+            <div id="res-wrong-count" class="res-stat-val" style="color: var(--danger-dark);">5 ข้อ</div>
+            <div class="res-stat-lbl">✕ ตอบผิด</div>
+          </div>
+          <div class="res-stat-card">
+            <div id="res-skipped-count" class="res-stat-val" style="color: var(--warning);">0 ข้อ</div>
+            <div class="res-stat-lbl">⚠️ ไม่ได้ตอบ</div>
+          </div>
+          <div class="res-stat-card">
+            <div id="res-time-spent" class="res-stat-val" style="color: var(--primary);">42 นาที</div>
+            <div class="res-stat-lbl">⏱️ เวลาที่ใช้ไป</div>
+          </div>
+        </div>
+
+        <!-- Category Breakdown -->
+        <div class="category-breakdown">
+          <h4 class="cat-breakdown-title">📊 ผลคะแนนแยกตามหมวดหมู่วิชา</h4>
+          <div id="category-breakdown-container">
+            <!-- Dynamically populated progress bars -->
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+          <button id="retake-exam-btn" class="btn btn-primary">
+            🔄 ทำชุดนี้ใหม่อีกครั้ง
+          </button>
+          <button id="retry-wrong-btn" class="btn btn-accent">
+            🎯 ฝึกซ้ำเฉพาะข้อที่ตอบผิด
+          </button>
+          <button id="back-to-lobby-btn" class="btn btn-secondary">
+            🏠 กลับสู่หน้าเลือกข้อสอบ
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Review Section -->
+      <div class="review-section">
+        <div class="review-filter-bar">
+          <h3 style="font-family: var(--font-heading); font-size: 1.25rem;">
+            📖 เฉลยคำตอบและคำอธิบายโดยละเอียด
+          </h3>
+          <div class="review-tabs">
+            <button class="review-tab-btn active" data-filter="all">ทั้งหมด</button>
+            <button class="review-tab-btn" data-filter="wrong">เฉพาะที่ตอบผิด (✕)</button>
+            <button class="review-tab-btn" data-filter="correct">เฉพาะที่ตอบถูก (✓)</button>
+            <button class="review-tab-btn" data-filter="flagged">เฉพาะที่ปักธง (🚩)</button>
+          </div>
+        </div>
+
+        <div id="review-cards-list" class="review-cards-list">
+          <!-- Detailed Review Cards dynamically rendered -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==============================================================================
+       MODALS & DIALOGS
+       ============================================================================== -->
+  <div id="confirm-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modal-title">ยืนยันการทำรายการ</h3>
+      <p id="modal-desc" style="color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem;">
+        รายละเอียดการยืนยัน
+      </p>
+      <div class="modal-actions">
+        <button id="modal-cancel-btn" class="btn btn-secondary btn-block">
+          ยกเลิก
+        </button>
+        <button id="modal-confirm-btn" class="btn btn-primary btn-block">
+          ยืนยัน
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-msg" class="toast-msg" role="status"></div>
+
+  <!-- Scripts -->
+  <script src="quizData.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
